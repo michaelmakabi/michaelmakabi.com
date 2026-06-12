@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Makabi &amp; Liron — The Grand Tour · Sep 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Heebo:wght@300;400;600;800&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1d2433; --paper:#faf6ee; --cream:#f3ecdd;
+    --usa-navy:#1b2a4a; --usa-red:#b3393f; --usa-gold:#d9a441;
+    --it-terra:#c4622d; --it-olive:#6b7f3e; --it-wine:#7a3030; --it-sun:#e8b54a;
+    --il-blue:#1e5aa8; --il-sky:#7fa8d9; --il-stone:#e9e2d0; --il-gold:#c9a227;
+    --line:#d8cfba;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.55}
+  .serif{font-family:'Playfair Display',serif}
+  .heebo{font-family:'Heebo',sans-serif}
+
+  /* ============ HERO ============ */
+  .hero{position:relative;overflow:hidden;text-align:center;padding:72px 24px 56px;
+    background:linear-gradient(160deg,#1b2a4a 0%,#27406e 30%,#7a3030 62%,#c4622d 82%,#e8b54a 100%)}
+  .hero h1{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(34px,6vw,64px);color:#faf6ee;letter-spacing:.5px}
+  .hero h1 .amp{font-style:italic;color:var(--usa-gold)}
+  .hero .sub{color:#f3ecddcc;font-size:clamp(15px,2.2vw,19px);margin-top:14px;letter-spacing:3px;text-transform:uppercase}
+  .hero .dates{display:inline-block;margin-top:22px;padding:10px 28px;border:1px solid #faf6ee55;border-radius:999px;color:#faf6ee;font-size:15px;letter-spacing:2px}
+  .flags{margin-top:18px;font-size:22px;letter-spacing:10px}
+  .hero .tagline{margin-top:18px;color:#f7efe0;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(16px,2.4vw,21px)}
+
+  .ribbon{display:flex;height:8px}
+  .ribbon div{flex:1}
+  .r-usa{background:var(--usa-navy)} .r-usa2{background:var(--usa-red)} .r-it1{background:var(--it-olive)} .r-it2{background:#fff} .r-it3{background:var(--it-terra)} .r-il1{background:var(--il-blue)} .r-il2{background:#fff} .r-il3{background:var(--il-gold)}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* ============ STATUS STRIP ============ */
+  .status{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:34px auto 8px}
+  .pill{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 18px;box-shadow:0 2px 10px #0001;font-size:13.5px}
+  .dot{width:10px;height:10px;border-radius:50%}
+  .booked .dot{background:#2e7d4f} .watch .dot{background:#d9a441} .todo .dot{background:#b3393f}
+  .pill b{font-weight:600}
+
+  /* ============ MAP ============ */
+  section{margin:56px 0}
+  .sec-head{text-align:center;margin-bottom:28px}
+  .sec-head .kicker{letter-spacing:4px;font-size:12px;text-transform:uppercase;color:#8a7f68}
+  .sec-head h2{font-family:'Playfair Display',serif;font-size:clamp(26px,4vw,38px);font-weight:700;margin-top:6px}
+  .map-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 4px 24px #0000000d}
+  .map-note{text-align:center;color:#8a7f68;font-size:12px;margin-top:10px;letter-spacing:1px}
+
+  /* ============ CHAPTERS ============ */
+  .chapter{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 4px 24px #0000000d;margin-bottom:42px}
+  .ch-head{padding:26px 30px;color:#fff;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px}
+  .ch-head .num{font-family:'Playfair Display',serif;font-style:italic;font-size:15px;opacity:.85}
+  .ch-head h3{font-family:'Playfair Display',serif;font-size:clamp(22px,3.2vw,30px);font-weight:700}
+  .ch-head .span{margin-left:auto;font-size:13px;letter-spacing:2px;text-transform:uppercase;opacity:.9}
+  .ch-usa{background:linear-gradient(120deg,var(--usa-navy),#37527f)}
+  .ch-it{background:linear-gradient(120deg,var(--it-wine),var(--it-terra))}
+  .ch-il{background:linear-gradient(120deg,var(--il-blue),#3f7ec4)}
+  .ch-home{background:linear-gradient(120deg,#0e7c86,#2aa5a0)}
+  .ch-body{padding:28px 30px}
+
+  /* timeline */
+  .tl{position:relative;margin-left:8px;padding-left:30px;border-left:2px solid var(--line)}
+  .tl-item{position:relative;padding:0 0 22px 2px}
+  .tl-item:last-child{padding-bottom:4px}
+  .tl-item::before{content:'';position:absolute;left:-39px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--usa-gold)}
+  .ch-it .tl-item::before{border-color:var(--it-terra)}
+  .tl-time{font-family:'Heebo',sans-serif;font-weight:800;font-size:14px;letter-spacing:1px;color:#8a7f68;text-transform:uppercase}
+  .tl-title{font-weight:600;font-size:16.5px;margin-top:2px}
+  .tl-desc{color:#5a5546;font-size:14px;margin-top:3px;max-width:680px}
+  .tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:1px;border-radius:6px;padding:3px 9px;margin-left:8px;vertical-align:2px;text-transform:uppercase}
+  .t-booked{background:#e3f1e8;color:#236b43} .t-watch{background:#f7ecd4;color:#8a6414} .t-book{background:#f7e0e0;color:#8d2f2f} .t-tip{background:#e8eef8;color:#2b4d7e}
+
+  /* day cards grid */
+  .days{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:18px;margin-top:6px}
+  .day{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+  .day-head{padding:12px 16px;color:#fff;font-family:'Heebo',sans-serif}
+  .day-head .d{font-weight:800;font-size:13px;letter-spacing:2px;text-transform:uppercase;opacity:.9}
+  .day-head .t{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;margin-top:2px}
+  .day-body{padding:14px 16px 16px;font-size:13.5px;color:#4d4737;flex:1}
+  .day-body ul{list-style:none}
+  .day-body li{padding:4px 0 4px 18px;position:relative}
+  .day-body li::before{content:'—';position:absolute;left:0;color:var(--it-terra)}
+  .d-mi{background:linear-gradient(120deg,#5a6b86,#7c8aa5)} .d-fl{background:linear-gradient(120deg,var(--it-wine),#9c4a3a)}
+  .d-wed{background:linear-gradient(120deg,#b08530,#d9a441)} .d-tu{background:linear-gradient(120deg,var(--it-olive),#8a9b55)}
+  .d-co{background:linear-gradient(120deg,#2d6f8e,#5798b5)} .d-mo{background:linear-gradient(120deg,#8d2f2f,#c4622d)}
+
+  /* checklist */
+  .check-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .check-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:0 3px 16px #0000000a}
+  .check-card h4{font-family:'Playfair Display',serif;font-size:19px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .ck{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:14px;color:#3e3a2e;border-bottom:1px dashed #e7dfcc}
+  .ck:last-child{border-bottom:none}
+  .ck input{margin-top:3px;accent-color:var(--it-olive));width:15px;height:15px;flex:none}
+  .ck input{margin-top:3px;accent-color:var(--it-olive);width:15px;height:15px;flex:none}
+  .ck.done{color:#9a937f;text-decoration:line-through}
+  .ck .who{margin-left:auto;font-size:11px;color:#8a7f68;white-space:nowrap;padding-left:8px}
+
+  footer{text-align:center;padding:46px 20px 60px;color:#8a7f68;font-size:13px}
+  footer .serif{font-size:20px;color:var(--ink);margin-bottom:6px}
+  .hebrew{font-family:'Heebo',sans-serif;font-weight:600}
+  @media print{.hero{padding:40px 20px}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="sub">Makabi &amp; Liron present</div>
+  <h1>The Grand Tour <span class="amp">·</span> 2026</h1>
+  <div class="tagline">Miami → New York → Tuscany → Lake Como → Jerusalem → Home</div>
+  <div class="dates">SEPTEMBER 1 — 30, 2026</div>
+  <div class="flags">🇺🇸 🇮🇹 🇮🇱</div>
+</div>
+<div class="ribbon"><div class="r-usa"></div><div class="r-usa2"></div><div class="r-it1"></div><div class="r-it2"></div><div class="r-it3"></div><div class="r-il1"></div><div class="r-il2"></div><div class="r-il3"></div></div>
+
+<div class="wrap">
+
+  <div class="status">
+    <div class="pill booked"><span class="dot"></span><span><b>BOOKED</b> · EK206 JFK→Milan · Sep 1 ✓</span></div>
+    <div class="pill watch"><span class="dot"></span><span><b>WATCHING</b> · Business/Premium upgrade · every 2 hrs</span></div>
+    <div class="pill todo"><span class="dot"></span><span><b>TO BOOK</b> · MIA→JFK · MXP→TLV · TLV→MIA · hotels &amp; trains</span></div>
+  </div>
+
+  <!-- ================= MAP ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="kicker">The Route</div>
+      <h2>One Month, Three Worlds</h2>
+    </div>
+    <div class="map-card">
+      <svg viewBox="0 0 1040 430" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#b3393f"/>
+          </marker>
+          <linearGradient id="seaIT" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#dce9f2"/><stop offset="1" stop-color="#cfe0ec"/>
+          </linearGradient>
+        </defs>
+
+        <!-- USA panel -->
+        <rect x="14" y="20" width="270" height="390" rx="18" fill="#f1f3f8" stroke="#d8cfba"/>
+        <text x="149" y="52" text-anchor="middle" font-family="Playfair Display,serif" font-size="20" font-weight="700" fill="#1b2a4a">AMERICA</text>
+        <text x="149" y="71" text-anchor="middle" font-size="11" letter-spacing="3" fill="#8a7f68">SEPT 1 · ONE PERFECT DAY</text>
+        <circle cx="95" cy="345" r="9" fill="#b3393f"/>
+        <text x="95" y="372" text-anchor="middle" font-size="13" font-weight="600" fill="#1d2433">MIA / FLL</text>
+        <text x="95" y="387" text-anchor="middle" font-size="10.5" fill="#8a7f68">dep ~08:30</text>
+        <circle cx="187" cy="120" r="9" fill="#1b2a4a"/>
+        <text x="187" y="103" text-anchor="middle" font-size="13" font-weight="600">JFK · New York</text>
+        <text x="187" y="146" text-anchor="middle" font-size="10.5" fill="#8a7f68">land ~11:30 · T4</text>
+        <path d="M101 336 C 120 250, 150 180, 181 131" fill="none" stroke="#b3393f" stroke-width="2.6" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+        <circle cx="232" cy="178" r="7" fill="#d9a441"/>
+        <text x="232" y="201" text-anchor="middle" font-size="11.5" font-weight="600" fill="#7a5c12">The Ohel</text>
+        <text x="232" y="214" text-anchor="middle" font-size="10" fill="#8a7f68">Queens · 15 min</text>
+        <path d="M196 125 C 215 138, 226 152, 231 169" fill="none" stroke="#d9a441" stroke-width="2.2" stroke-dasharray="4 5" marker-end="url(#arrow)"/>
+        <path d="M225 185 C 212 175, 200 160, 193 132" fill="none" stroke="#d9a441" stroke-width="2.2" stroke-dasharray="4 5" marker-end="url(#arrow)"/>
+        <text x="149" y="282" text-anchor="middle" font-family="Playfair Display,serif" font-style="italic" font-size="13" fill="#5a5546">prayer · pastrami · takeoff</text>
+        <text x="187" y="86" text-anchor="middle" font-size="10.5" fill="#b3393f" font-weight="700">EK206 · 22:20 ✈</text>
+
+        <!-- ITALY panel -->
+        <rect x="312" y="20" width="400" height="390" rx="18" fill="url(#seaIT)" stroke="#d8cfba"/>
+        <text x="512" y="52" text-anchor="middle" font-family="Playfair Display,serif" font-size="20" font-weight="700" fill="#7a3030">ITALIA</text>
+        <text x="512" y="71" text-anchor="middle" font-size="11" letter-spacing="3" fill="#8a7f68">SEPT 2 – 10 · THE BOOT, OUR WAY</text>
+        <path d="M440 110
+                 C 470 92, 520 96, 552 108
+                 C 575 117, 588 138, 580 160
+                 C 600 178, 622 200, 645 226
+                 C 668 252, 690 280, 700 310
+                 C 706 330, 698 344, 682 340
+                 C 666 336, 654 318, 638 300
+                 C 618 276, 590 252, 566 232
+                 C 548 218, 530 206, 514 196
+                 C 494 184, 470 176, 452 162
+                 C 436 150, 428 128, 440 110 Z"
+              fill="#efe6cf" stroke="#c8b896" stroke-width="2"/>
+        <g font-size="12" font-weight="600" fill="#1d2433">
+          <circle cx="466" cy="124" r="8" fill="#7a3030"/>
+          <text x="446" y="116">Milan</text>
+          <circle cx="452" cy="96" r="6" fill="#2d6f8e"/>
+          <text x="430" y="86">Como</text>
+          <circle cx="540" cy="158" r="6" fill="#8d2f2f"/>
+          <text x="552" y="152">Modena · Motor Valley</text>
+          <circle cx="544" cy="200" r="8" fill="#c4622d"/>
+          <text x="557" y="197">Florence</text>
+          <circle cx="572" cy="216" r="7" fill="#d9a441" stroke="#9a7414" stroke-width="1.5"/>
+          <text x="585" y="222">Villa Pitiana ♥</text>
+          <circle cx="492" cy="208" r="6" fill="#6b7f3e"/>
+          <text x="452" y="226">Pisa</text>
+          <circle cx="462" cy="178" r="6" fill="#2d6f8e"/>
+          <text x="364" y="176">Cinque Terre /</text>
+          <text x="376" y="190">Portofino</text>
+          <circle cx="524" cy="232" r="5" fill="#6b7f3e"/>
+          <text x="498" y="252">Siena</text>
+        </g>
+        <g fill="none" stroke="#c4622d" stroke-width="2.4" stroke-dasharray="6 5">
+          <path d="M466 132 C 500 158, 522 176, 538 192" marker-end="url(#arrow)"/>
+          <path d="M552 204 L 566 212" marker-end="url(#arrow)"/>
+          <path d="M536 206 C 520 216, 510 222, 500 210" marker-end="url(#arrow)"/>
+          <path d="M486 204 C 472 196, 466 188, 464 184" marker-end="url(#arrow)"/>
+          <path d="M466 172 C 490 162, 520 158, 533 158" marker-end="url(#arrow)"/>
+          <path d="M534 152 C 510 136, 482 128, 472 126" marker-end="url(#arrow)"/>
+          <path d="M464 118 C 458 110, 455 104, 453 102" marker-end="url(#arrow)"/>
+        </g>
+        <text x="512" y="392" text-anchor="middle" font-family="Playfair Display,serif" font-style="italic" font-size="13" fill="#5a5546">a wedding under the Tuscan sky — then la dolce vita</text>
+
+        <!-- ISRAEL panel -->
+        <rect x="740" y="20" width="286" height="390" rx="18" fill="#f4f1e7" stroke="#d8cfba"/>
+        <text x="883" y="52" text-anchor="middle" font-family="Playfair Display,serif" font-size="20" font-weight="700" fill="#1e5aa8">ISRAEL</text>
+        <text x="883" y="71" text-anchor="middle" font-size="11" letter-spacing="3" fill="#8a7f68">SEPT 10 – 28/30 · THE CHAGIM</text>
+        <circle cx="838" cy="170" r="9" fill="#1e5aa8"/>
+        <text x="838" y="150" text-anchor="middle" font-size="13" font-weight="600">Tel Aviv · TLV</text>
+        <g font-size="12.5" fill="#3e3a2e">
+          <text x="883" y="218" text-anchor="middle" class="hebrew">🍎🍯 Rosh Hashanah · Sep 11–13</text>
+          <text x="883" y="244" text-anchor="middle">🕊 Yom Kippur · Sep 20–21</text>
+          <text x="883" y="270" text-anchor="middle">🌿 Sukkot begins · Sep 25</text>
+          <text x="883" y="304" text-anchor="middle" font-weight="700" fill="#0e7c86">✈ LY nonstop home · dep 00:15</text>
+          <text x="883" y="322" text-anchor="middle" fill="#8a7f68" font-size="11">Mon 28 / Tue 29 / Wed 30 · 787 Dreamliner</text>
+        </g>
+        <text x="883" y="376" text-anchor="middle" font-family="Playfair Display,serif" font-style="italic" font-size="13" fill="#5a5546">shana tova — then sun-tanned &amp; home</text>
+
+        <path d="M284 110 C 296 96, 300 96, 312 104" fill="none" stroke="#b3393f" stroke-width="2.6" marker-end="url(#arrow)"/>
+        <path d="M712 140 C 724 128, 728 130, 740 146" fill="none" stroke="#1e5aa8" stroke-width="2.6" marker-end="url(#arrow)"/>
+      </svg>
+      <div class="map-note">STYLIZED ROUTE — NOT TO SCALE · ROME RESPECTFULLY SKIPPED · NAPLES NOT INVITED</div>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 1 ================= -->
+  <section>
+    <div class="chapter">
+      <div class="ch-head ch-usa">
+        <span class="num">Chapter One</span>
+        <h3>🇺🇸 One Perfect New York Day</h3>
+        <span class="span">Tuesday · September 1</span>
+      </div>
+      <div class="ch-body">
+        <div class="tl">
+          <div class="tl-item"><div class="tl-time">~08:30</div>
+            <div class="tl-title">Fly Miami → JFK <span class="tag t-book">To Book</span></div>
+            <div class="tl-desc">First nonstops of the day leave ~08:30 (Delta &amp; American, ~12 nonstops daily). Delta lands at <b>JFK Terminal 4 — the exact terminal Emirates departs from</b>. FLL→JFK on JetBlue is the backup if times/fares win. Target landing by ~11:30.</div>
+          </div>
+          <div class="tl-item"><div class="tl-time">12:00</div>
+            <div class="tl-title">Drive to the Rebbe's Ohel <span class="tag t-tip">15 min from JFK</span></div>
+            <div class="tl-desc">Ohel Chabad-Lubavitch, 226-20 Francis Lewis Blvd, Cambria Heights, Queens. Open 24/6 with a visitors center (bring the luggage — pre-flight visitors do it all the time). Write your pan, take your time.</div>
+          </div>
+          <div class="tl-item"><div class="tl-time">12:30–15:00</div>
+            <div class="tl-title">The Ohel — prayers &amp; presence</div>
+            <div class="tl-desc">A meaningful send-off for the journey: a wedding, the chagim, a new year ahead. ~2.5 hours, no rushing.</div>
+          </div>
+          <div class="tl-item"><div class="tl-time">15:00–17:00</div>
+            <div class="tl-title">Late kosher lunch</div>
+            <div class="tl-desc">Two plays: the Five Towns (Cedarhurst, ~15 min — easy, great delis) or Crown Heights (~25 min — the full experience). Either keeps you 30–40 min from JFK.</div>
+          </div>
+          <div class="tl-item"><div class="tl-time">17:30</div>
+            <div class="tl-title">Back to JFK Terminal 4</div>
+            <div class="tl-desc">Emirates check-in opens ~18:20 (4 hrs before). Drop bags, lounge, breathe.</div>
+          </div>
+          <div class="tl-item"><div class="tl-time">22:20</div>
+            <div class="tl-title">EK206 · JFK → Milan Malpensa <span class="tag t-booked">Booked ✓</span><span class="tag t-watch">Upgrade Watch On</span></div>
+            <div class="tl-desc">Emirates A380, nonstop, 7h55m. Economy Flex Plus for two — and if Business or Premium Economy award space opens, the upgrade alert fires immediately.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= CHAPTER 2 ================= -->
+    <div class="chapter">
+      <div class="ch-head ch-it">
+        <span class="num">Chapter Two</span>
+        <h3>🇮🇹 La Dolce Vita — The Boot, Your Way</h3>
+        <span class="span">Sep 2 – 10</span>
+      </div>
+      <div class="ch-body">
+        <div class="days">
+          <div class="day"><div class="day-head d-mi"><div class="d">Wed · Sep 2</div><div class="t">Land &amp; Glide to Florence</div></div>
+            <div class="day-body"><ul>
+              <li>12:15 land MXP · Malpensa Express to Milano Centrale (~50 min)</li>
+              <li>Frecciarossa/Italo to Firenze SMN (~1h55) <i>— book ahead</i></li>
+              <li>Evening passeggiata + first negroni · sleep off the jet lag</li>
+            </ul></div></div>
+          <div class="day"><div class="day-head d-wed"><div class="d">Thu Sep 3 – Sat Sep 5</div><div class="t">The Wedding · Villa Pitiana</div></div>
+            <div class="day-body"><ul>
+              <li>Thu ~14:00: private transfer Florence → Villa Pitiana (45 min, Reggello)</li>
+              <li>15:00–17:00 castle check-in · 17:00 reception · all-white dress code</li>
+              <li>Fri: pool, Kabbalat Panim, 16:00 ceremony, black tie feast &amp; after-party</li>
+              <li>Sat: recovery breakfast · 11:30–13:30 checkout · back to Florence</li>
+            </ul></div></div>
+          <div class="day"><div class="day-head d-fl"><div class="d">Sat 5 – Mon 7</div><div class="t">Florence &amp; Deep Tuscany</div></div>
+            <div class="day-body"><ul>
+              <li>Two Florence nights: Duomo at dawn, Oltrarno workshops, bistecca</li>
+              <li>Sun: Siena &amp; San Gimignano (or Chianti wine drive — 1-day rental)</li>
+              <li>Mon AM: Pisa pit-stop (~1h by train) → onward to the coast</li>
+            </ul></div></div>
+          <div class="day"><div class="day-head d-tu"><div class="d">Mon 7 – Tue 8</div><div class="t">The Quaint Coast</div></div>
+            <div class="day-body"><ul>
+              <li>Ligurian seaside, Positano-energy, zero repeats:</li>
+              <li>Cinque Terre (Vernazza · Manarola) or Portofino / Santa Margherita / Camogli</li>
+              <li>Seafood dinner over the harbor · overnight on the water</li>
+            </ul></div></div>
+          <div class="day"><div class="day-head d-mo"><div class="d">Tue 8 – Wed 9</div><div class="t">Motor Valley 🏎</div></div>
+            <div class="day-body"><ul>
+              <li>Train to Modena · Ferrari Museum + factory area, Maranello</li>
+              <li>Lamborghini Museum, Sant'Agata Bolognese <i>(book tours NOW)</i></li>
+              <li>Modena overnight = Osteria-level food town · optional Pagani</li>
+            </ul></div></div>
+          <div class="day"><div class="day-head d-co"><div class="d">Wed 9 – Thu 10</div><div class="t">Lake Como Finale</div></div>
+            <div class="day-body"><ul>
+              <li>Train Modena → Milano → Varenna (~2h30 total)</li>
+              <li>Mid-lake ferry triangle: Varenna · Bellagio · Menaggio</li>
+              <li>Thu: slow morning on the lake → 1h to Malpensa → Israel ✈</li>
+            </ul></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= CHAPTER 3 ================= -->
+    <div class="chapter">
+      <div class="ch-head ch-il">
+        <span class="num">Chapter Three</span>
+        <h3>🇮🇱 The Chagim in the Holy Land</h3>
+        <span class="span">Sep 10 – 28/30</span>
+      </div>
+      <div class="ch-body">
+        <div class="tl">
+          <div class="tl-item"><div class="tl-time">Thu · Sep 10</div>
+            <div class="tl-title">El Al · Milan MXP → Tel Aviv <span class="tag t-book">To Book</span></div>
+            <div class="tl-desc">El Al flies MXP T1 → TLV T3 daily including Thursdays (up to 2–4x/day, ~4 hrs). Como morning, Kotel state of mind by night — a full day before Rosh Hashanah.</div>
+          </div>
+          <div class="tl-item"><div class="tl-time">Fri–Sun · Sep 11–13</div>
+            <div class="tl-title">🍎🍯 Rosh Hashanah</div>
+            <div class="tl-desc">Begins sunset Friday Sep 11. You're settled, rested, and nowhere near an airport.</div>
+          </div>
+          <div class="tl-item"><div class="tl-time">Sun–Mon · Sep 20–21</div>
+            <div class="tl-title">🕊 Yom Kippur</div></div>
+          <div class="tl-item"><div class="tl-time">Fri · Sep 25</div>
+            <div class="tl-title">🌿 Sukkot begins (yom tov Sat Sep 26 in Israel)</div>
+            <div class="tl-desc">First days in the sukkah with family and friends; chol hamoed starts Sunday Sep 27.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= CHAPTER 4 ================= -->
+    <div class="chapter">
+      <div class="ch-head ch-home">
+        <span class="num">Chapter Four</span>
+        <h3>🏠 The Dreamliner Home</h3>
+        <span class="span">Sep 28 / 29 / 30</span>
+      </div>
+      <div class="ch-body">
+        <div class="tl">
+          <div class="tl-item"><div class="tl-time">00:15</div>
+            <div class="tl-title">El Al LY17 · Tel Aviv → Miami nonstop <span class="tag t-book">To Book</span></div>
+            <div class="tl-desc">787 Dreamliner (Business + Premium Economy cabins), ~13h45, lands MIA early morning the same day. Operates most days <b>except Thursday</b> — Mon Sep 28, Tue Sep 29, or Wed Sep 30, all post–first-days of Sukkot.</div>
+          </div>
+          <div class="tl-item"><div class="tl-time">~06:30</div>
+            <div class="tl-title">Land MIA · home, tanned, married-off friends, new year begun</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHECKLIST ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="kicker">The War Room</div>
+      <h2>To-Do — Booked, Watching, Missing</h2>
+    </div>
+    <div class="check-grid">
+      <div class="check-card">
+        <h4>✈️ Flights</h4>
+        <label class="ck done"><input type="checkbox" checked> EK206 JFK→MXP · Sep 1 · 2 pax <span class="who">DONE</span></label>
+        <label class="ck"><input type="checkbox"> MIA→JFK morning nonstop · Sep 1 (Delta lands T4) <span class="who">HIGH</span></label>
+        <label class="ck"><input type="checkbox"> El Al MXP→TLV · Thu Sep 10 <span class="who">HIGH</span></label>
+        <label class="ck"><input type="checkbox"> El Al LY17 TLV→MIA · Sep 28/29/30 <span class="who">HIGH</span></label>
+        <label class="ck"><input type="checkbox"> Emirates upgrade — automatic watch running 🤖 <span class="who">AUTO</span></label>
+      </div>
+      <div class="check-card">
+        <h4>🏨 Beds</h4>
+        <label class="ck"><input type="checkbox"> Florence · Sep 2 (1 night, near SMN) </label>
+        <label class="ck done"><input type="checkbox" checked> Villa Pitiana · Sep 3–5 (wedding block) <span class="who">DONE</span></label>
+        <label class="ck"><input type="checkbox"> Florence · Sep 5–7 (2 nights)</label>
+        <label class="ck"><input type="checkbox"> Coast · Sep 7 (Vernazza / Sta Margherita)</label>
+        <label class="ck"><input type="checkbox"> Modena · Sep 8</label>
+        <label class="ck"><input type="checkbox"> Lake Como · Sep 9 (Varenna or Bellagio)</label>
+        <label class="ck"><input type="checkbox"> Israel · Sep 10–28+ (family / hotel mix?)</label>
+      </div>
+      <div class="check-card">
+        <h4>🚆 Ground &amp; Experiences</h4>
+        <label class="ck"><input type="checkbox"> Frecciarossa/Italo Milano→Firenze · Sep 2</label>
+        <label class="ck"><input type="checkbox"> Private transfer Florence→Villa Pitiana · Thu Sep 3</label>
+        <label class="ck"><input type="checkbox"> 1-day Chianti rental car (ZTL-safe pickup)</label>
+        <label class="ck"><input type="checkbox"> Ferrari Maranello + Lamborghini factory tours — sell out!</label>
+        <label class="ck"><input type="checkbox"> Trains: Florence→Pisa→coast→Modena→Milano→Varenna</label>
+        <label class="ck"><input type="checkbox"> Como→Malpensa transfer · Thu Sep 10 AM</label>
+      </div>
+      <div class="check-card">
+        <h4>📋 Admin</h4>
+        <label class="ck"><input type="checkbox"> EU Entry/Exit System (EES) — biometrics at first Schengen entry; allow extra time at MXP</label>
+        <label class="ck"><input type="checkbox"> Passports valid 6+ months past Oct 2026</label>
+        <label class="ck"><input type="checkbox"> Travel insurance for the month</label>
+        <label class="ck"><input type="checkbox"> Wedding RSVP details + white outfit &amp; black tie packed 🤵🏻👰🏻‍♀️</label>
+        <label class="ck"><input type="checkbox"> Ohel: write pan / kvitel before Sep 1</label>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="serif">Miami → New York → Milano → Firenze → the Coast → Motor Valley → Como → Tel Aviv → Home</div>
+    <div>September 2026 · Makabi &amp; Liron · בשעה טובה · Buon viaggio · Safe travels</div>
+  </footer>
+</div>
+
+<script>
+  document.querySelectorAll('.ck input').forEach(cb=>{
+    cb.addEventListener('change',()=>cb.closest('.ck').classList.toggle('done',cb.checked));
+  });
+</script>
+</body>
+</html>
